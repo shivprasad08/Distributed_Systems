@@ -1,0 +1,24 @@
+// Distributed Systems - Assignment 1
+// gRPC service definition for client-server message exchange
+
+syntax = "proto3";
+
+package messaging;
+
+// The service definition — this is the "contract" both client and server agree on
+service MessengerService {
+  // Unary RPC: client sends one message, server sends back one response
+  rpc SendMessage (MessageRequest) returns (MessageResponse);
+}
+
+// Request message sent from client to server
+message MessageRequest {
+  string sender = 1;
+  string content = 2;
+}
+
+// Response message sent from server back to client
+message MessageResponse {
+  string reply = 1;
+  string timestamp = 2;
+}
